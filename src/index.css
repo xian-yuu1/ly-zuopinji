@@ -23,7 +23,7 @@ body {
 :root {
   --bg-primary: #050505;
   --bg-secondary: #0A0A0A;
-  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card: rgba(10, 10, 10, 0.85);
   --bg-card-hover: rgba(255, 255, 255, 0.06);
   --gold: #C9A84C;
   --gold-light: #E8CC6E;

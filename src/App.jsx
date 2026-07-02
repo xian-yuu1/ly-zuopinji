@@ -10,6 +10,25 @@ export default function App() {
   return (
     <>
       <div className="grain-overlay" />
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          width: '100vw',
+          height: '100vh',
+          objectFit: 'cover',
+          zIndex: 0,
+          opacity: 0.3,
+          pointerEvents: 'none',
+        }}
+      >
+        <source src="/videos/background.mp4" type="video/mp4" />
+      </video>
       <Navbar />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>

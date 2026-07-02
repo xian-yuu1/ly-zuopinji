@@ -95,7 +95,7 @@ export default function Home() {
           fontFamily: "'Noto Serif SC', serif",
           fontSize: 'clamp(1.2rem, 3vw, 2.2rem)',
           fontWeight: 400,
-          color: 'var(--text-secondary)',
+          color: 'var(--gold)',
           letterSpacing: '0.3em',
           marginTop: 6,
           marginBottom: 40,
@@ -108,7 +108,7 @@ export default function Home() {
         variants={fadeUp}
         style={{
           fontSize: 'clamp(0.95rem, 1.5vw, 1.15rem)',
-          color: 'var(--text-secondary)',
+          color: 'var(--text-primary)',
           letterSpacing: '0.15em',
           marginBottom: 60,
           textAlign: 'center',
@@ -138,7 +138,6 @@ export default function Home() {
             background: 'var(--bg-card)',
             border: '1px solid var(--border)',
             borderRadius: 16,
-            backdropFilter: 'blur(12px)',
             cursor: 'default',
             transition: 'border-color 0.3s ease',
           }}
@@ -175,7 +174,7 @@ export default function Home() {
             style={{
               fontSize: '0.88rem',
               lineHeight: 1.8,
-              color: 'var(--text-secondary)',
+              color: 'var(--text-primary)',
               fontWeight: 300,
             }}
           >
@@ -194,7 +193,6 @@ export default function Home() {
             background: 'var(--bg-card)',
             border: '1px solid var(--border)',
             borderRadius: 16,
-            backdropFilter: 'blur(12px)',
             cursor: 'default',
             transition: 'border-color 0.3s ease',
           }}
@@ -231,13 +229,13 @@ export default function Home() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ color: 'var(--gold)', fontSize: '1rem' }}>✉</span>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 300 }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 300 }}>
                 hello@cineaste.com
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ color: 'var(--gold)', fontSize: '1rem' }}>✦</span>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 300 }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 300 }}>
                 WeChat: CINEASTE_2024
               </span>
             </div>
