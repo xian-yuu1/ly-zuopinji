@@ -29,12 +29,13 @@ body {
   --gold-light: #E8CC6E;
   --gold-dark: #A88830;
   --text-primary: #F5F5F5;
-  --text-secondary: #8E8E8E;
-  --text-muted: #555555;
+  --text-secondary: #A3A3A3;
+  --text-muted: #737373;
   --border: rgba(255, 255, 255, 0.06);
   --border-gold: rgba(201, 168, 76, 0.25);
   --font-display: 'Cinzel', 'Noto Serif SC', serif;
   --font-body: 'Inter', 'Noto Sans SC', sans-serif;
+  --nav-gap: 32px;
 }
 
 ::selection {
@@ -119,4 +120,22 @@ img {
 
 .gold-border {
   border-color: var(--border-gold);
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    padding-inline: 20px !important;
+  }
+
+  .navbar > a {
+    font-size: 1rem !important;
+  }
+
+  .navbar > a span {
+    display: none;
+  }
+
+  :root {
+    --nav-gap: 18px;
+  }
 }

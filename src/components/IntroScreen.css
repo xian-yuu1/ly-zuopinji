@@ -1,0 +1,84 @@
+:root {
+  --intro-padding: clamp(1.5rem, 5vw, 4rem);
+  --intro-small-gap: 0.75rem;
+  --intro-medium-gap: 1.5rem;
+  --intro-bg: #050505;
+  --intro-line-soft: rgba(201, 168, 76, 0.38);
+  --intro-glow: rgba(201, 168, 76, 0.1);
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, var(--intro-glow), transparent 38%),
+    var(--intro-bg);
+}
+
+.intro-frame {
+  position: absolute;
+  inset: var(--intro-padding);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-top: 1px solid var(--intro-line-soft);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  padding-top: var(--intro-small-gap);
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--intro-padding);
+  text-align: center;
+}
+
+.intro-content > p {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+}
+
+.intro-content h1 {
+  margin-top: var(--intro-small-gap);
+  color: var(--text-primary);
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(2.3rem, 7vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+}
+
+.intro-line {
+  width: min(15rem, 48vw);
+  height: 1px;
+  margin-top: var(--intro-medium-gap);
+  background: var(--gold);
+  transform-origin: center;
+}
+
+.intro-caption {
+  margin-top: var(--intro-small-gap);
+  color: var(--text-secondary);
+  font-size: clamp(0.7rem, 1.5vw, 0.82rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 560px) {
+  .intro-frame {
+    font-size: 0.54rem;
+  }
+
+  .intro-frame span:nth-child(2) {
+    display: none;
+  }
+}

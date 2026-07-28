@@ -2,5 +2,7 @@ node_modules
 dist
 .DS_Store
 *.local
-public/videos/*.mp4
 *.mp4
+/tmp/
+!public/videos/
+!public/videos/background.mp4

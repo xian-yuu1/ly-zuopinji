@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react'
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { works } from '../data/works'
+import './Works.css'
 
 export default function Works() {
   const containerRef = useRef(null)
@@ -98,8 +100,21 @@ export default function Works() {
                   duration: 0.6,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                whileHover={{ y: -8 }}
+                whileHover={{
+                  scale: 1.035,
+                  transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+                }}
                 onClick={() => setSelectedWork(work)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setSelectedWork(work)
+                  }
+                }}
+                className="work-card"
+                role="button"
+                tabIndex={0}
+                aria-label={`播放作品：${work.title}`}
                 style={{
                   width: 'clamp(260px, 30vw, 420px)',
                   flexShrink: 0,
@@ -128,6 +143,7 @@ export default function Works() {
                     <img
                       src={work.cover}
                       alt={work.title}
+                      referrerPolicy="no-referrer"
                       style={{
                         width: '100%',
                         height: '100%',
@@ -303,38 +319,58 @@ export default function Works() {
         </motion.div>
       </motion.div>
 
-      {/* bottom spacer */}
-      <div
-        style={{
-          height: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 16,
-        }}
-      >
-        <div
-          style={{
-            fontFamily: "'Cinzel', serif",
-            fontSize: '0.65rem',
-            letterSpacing: '0.4em',
-            color: 'var(--gold)',
-          }}
+      <section className="works-outro" aria-labelledby="more-works-title">
+        <motion.article
+          className="private-works-panel"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          THANK YOU
-        </div>
-        <p
-          style={{
-            fontFamily: "'Noto Serif SC', serif",
-            fontSize: '1rem',
-            color: 'var(--text-secondary)',
-            letterSpacing: '0.1em',
-          }}
+          <div className="private-works-copy">
+            <p className="outro-label">PRIVATE PROJECTS</p>
+            <h2 id="more-works-title">更多项目作品</h2>
+            <p>
+              部分口播视频、信息流剪辑、PPT 视觉设计等客户项目涉及隐私与商业信息，不便在公开平台发布，已统一整理至网盘供作品审核与交流。
+            </p>
+            <ul aria-label="网盘作品类型">
+              <li>口播剪辑</li>
+              <li>信息流视频</li>
+              <li>PPT 视觉设计</li>
+              <li>商业项目</li>
+            </ul>
+          </div>
+
+          <div className="private-works-action">
+            <span>提取码</span>
+            <strong>kmhq</strong>
+            <a
+              href="https://pan.baidu.com/s/1Nx8tYa6s39M_-AIn_I5iew?pwd=kmhq"
+              target="_blank"
+              rel="noreferrer"
+            >
+              查看网盘作品
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </motion.article>
+
+        <motion.div
+          className="works-thanks"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.7 }}
         >
-          感谢观看
-        </p>
-      </div>
+          <p className="outro-label">THANK YOU</p>
+          <h2>感谢观看</h2>
+          <p>想进一步了解我的经历、能力与联系方式？</p>
+          <Link to="/about">
+            前往关于页面
+            <span aria-hidden="true">→</span>
+          </Link>
+        </motion.div>
+      </section>
       {/* video modal */}
       <AnimatePresence>
         {selectedWork && (
@@ -386,6 +422,7 @@ export default function Works() {
                   <img
                     src={selectedWork.cover}
                     alt=""
+                    referrerPolicy="no-referrer"
                     style={{
                       position: 'absolute',
                       inset: 0,

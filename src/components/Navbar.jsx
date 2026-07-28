@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 const navItems = [
   { path: '/', label: '首页' },
   { path: '/works', label: '作品' },
+  { path: '/about', label: '关于' },
 ]
 
 export default function Navbar() {
@@ -44,20 +45,20 @@ export default function Navbar() {
       <Link
         to="/"
         style={{
-          fontFamily: "'Cinzel', serif",
-          fontSize: '1.25rem',
+          fontFamily: "'Noto Serif SC', serif",
+          fontSize: '1.32rem',
           fontWeight: 700,
-          letterSpacing: '0.08em',
+          letterSpacing: '0.04em',
           color: 'var(--text-primary)',
         }}
       >
-        CINEASTE
-        <span style={{ fontFamily: "'Noto Serif SC', serif", fontWeight: 400, marginLeft: 6 }}>
-          影匠
+        梁宇
+        <span style={{ fontFamily: "'Cinzel', serif", fontWeight: 600, marginLeft: 10, letterSpacing: '0.06em' }}>
+          Liang Yu
         </span>
       </Link>
 
-      <div style={{ display: 'flex', gap: 32 }}>
+      <div className="nav-links" style={{ display: 'flex', gap: 'var(--nav-gap)' }}>
         {navItems.map((item) => {
           const isActive = location.pathname === item.path
           return (
@@ -66,7 +67,7 @@ export default function Navbar() {
               to={item.path}
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: '0.85rem',
+                fontSize: '1rem',
                 fontWeight: isActive ? 500 : 300,
                 letterSpacing: '0.05em',
                 color: isActive ? 'var(--gold)' : 'var(--text-secondary)',
